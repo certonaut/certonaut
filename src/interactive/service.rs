@@ -19,6 +19,7 @@ use crate::{
     DomainSolverMap, Identifier, NewAccountOptions, RevocationReason, choose_solver_name,
 };
 use anyhow::{Context, Error, anyhow, bail};
+use aws_lc_rs::rsa::KeySize;
 use crossterm::style::Stylize;
 use futures::FutureExt;
 use inquire::validator::{ErrorMessage, Validation};
@@ -1392,7 +1393,7 @@ of email addresses below, or leave the field empty to not provide any contact ad
                     name: account_name,
                     identifier: account_id,
                     contacts,
-                    key_types: [KeyType::EdDsa(Curve::Ed25519), KeyType::Ecdsa(Curve::P256)].into(),
+                    key_types: [KeyType::Ecdsa(Curve::P384), KeyType::Rsa(KeySize::Rsa3072)].into(),
                     terms_of_service_agreed: tos_status,
                     external_account_binding: eab,
                 },
