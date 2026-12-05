@@ -298,11 +298,11 @@ pub struct AdvancedIssueConfiguration {
 
 #[derive(Debug, Clone, Copy, Default, ValueEnum, VariantArray)]
 pub enum CommandLineKeyType {
-    /// ECDSA with NIST P-256
-    #[default]
-    P256,
     /// ECDSA with NIST P-384
+    #[default]
     P384,
+    /// ECDSA with NIST P-256
+    P256,
     /// RSA (2048-bit key)
     Rsa2048,
     /// RSA (3072-bit key)
@@ -325,8 +325,8 @@ impl Display for CommandLineKeyType {
 impl From<CommandLineKeyType> for KeyType {
     fn from(key_type: CommandLineKeyType) -> Self {
         match key_type {
-            CommandLineKeyType::P256 => KeyType::Ecdsa(Curve::P256),
             CommandLineKeyType::P384 => KeyType::Ecdsa(Curve::P384),
+            CommandLineKeyType::P256 => KeyType::Ecdsa(Curve::P256),
             CommandLineKeyType::Rsa2048 => KeyType::Rsa(KeySize::Rsa2048),
             CommandLineKeyType::Rsa3072 => KeyType::Rsa(KeySize::Rsa3072),
             CommandLineKeyType::Rsa4096 => KeyType::Rsa(KeySize::Rsa4096),
