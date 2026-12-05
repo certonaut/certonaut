@@ -355,6 +355,10 @@ impl ZoneHandler for StubAuthority {
             .await;
         Self::merge_lookups(local_results, forward_results)
     }
+
+    fn metrics_label(&self) -> &'static str {
+        "stub"
+    }
 }
 
 #[cfg(test)]
