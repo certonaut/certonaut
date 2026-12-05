@@ -20,7 +20,7 @@ use std::time::Duration;
 use strum::VariantArray;
 
 #[derive(Debug, Parser)]
-#[command(version, about, long_about = "")]
+#[command(version = env!("CERTONAUT_VERSION"), about, long_about = "")]
 pub struct CommandLineArguments {
     /// Path to configuration directory
     #[arg(short, long, env = "CERTONAUT_CONFIG", default_value_os_t = config::get_default_config_directory())]
